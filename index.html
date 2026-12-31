@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusAI Commerce — Autonomous AI Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo" id="store-name">NexusAI Commerce</div>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#agents">AI Agents</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <button class="cart-btn" id="cart-btn">Cart (0)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <h1 id="tagline">Fully Autonomous AI-Powered Commerce</h1>
+        <p id="hero-description">AI agents handle every business function. You are the legal owner. They operate 24/7.</p>
+        <div class="btn-group">
+          <a href="#products" class="btn btn-primary">Explore AI Products</a>
+          <a href="#agents" class="btn btn-secondary">See the Agents</a>
+        </div>
+      </div>
+      <img class="hero-image" src="images/hero.jpg" alt="AI Commerce Hero">
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+      <div class="container">
+        <h2>AI-Curated Products</h2>
+        <p style="text-align:center;margin-bottom:40px;color:var(--text-muted);">Generated, priced, and managed by specialized AI agents.</p>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section id="agents" style="background:#f1f5f9;">
+      <div class="container">
+        <h2>Powered by Autonomous Agents</h2>
+        <p style="text-align:center;margin-bottom:40px;">Every layer of the business runs without routine human involvement.</p>
+        <div class="agents-grid" id="agents-grid"></div>
+      </div>
+    </section>
+
+    <!-- Pricing / Paywall -->
+    <section id="pricing">
+      <div class="container">
+        <h2>Reasonable Paywalls. Clear Value.</h2>
+        <p style="text-align:center;margin-bottom:40px;color:var(--text-muted);">Start free. Upgrade when agents deliver more value.</p>
+        <div class="pricing-grid" id="pricing-grid"></div>
+      </div>
+    </section>
+
+    <!-- About / Legal Owner -->
+    <section id="about" style="background:#f8fafc;">
+      <div class="container" style="max-width:800px;text-align:center;">
+        <h2>How Ownership Works</h2>
+        <p>You are the legal owner and emergency override. The system runs continuously via AI agents across Executive, Revenue, Commerce, Finance, Legal, Security, and Infrastructure layers. All decisions are logged. High-impact actions require configurable approval policies.</p>
+        <p style="margin-top:20px;"><strong>Human involvement:</strong> Legal entity setup + rare emergency override only.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 NexusAI Commerce. Built for full autonomy.</p>
+      <p style="margin-top:8px;"><a href="mailto:support@nexusai.commerce">Support</a> · Legal Owner Controlled</p>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <span class="close" id="close-cart">&times;</span>
+      <h2>Your Cart</h2>
+      <div id="cart-items"></div>
+      <p style="margin:16px 0;font-size:1.2rem;"><strong>Total: <span id="cart-total">$0</span></strong></p>
+      <button class="btn btn-primary" id="checkout-btn" style="width:100%;">Checkout via Stripe</button>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-top:12px;">Replace the Stripe link in config.js with your live payment link.</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
