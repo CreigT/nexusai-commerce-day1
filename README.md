@@ -22,48 +22,94 @@ Features:
 - Mobile responsive
 - Zero dependencies
 
-## Customization (Only Edit This)
+## Complete Build & Deploy Instructions
 
-Open `config.js` and change:
-- `storeName`, `tagline`, `description`
-- `products` array (name, price, description, premium flag)
-- `pricing` tiers
-- `stripeLink` → your real Stripe Payment Link or Checkout URL
-- Support email
+### 1. Customize (Only Step That Requires Editing Code)
 
-That's it. Everything else is done.
+1. Open `config.js`
+2. Change these values only:
+   - `storeName`
+   - `tagline`
+   - `description`
+   - `products` array (name, price, description, image path, premium flag)
+   - `pricing` tiers (name, price, features, CTA)
+   - `stripeLink` → your real Stripe Payment Link or Checkout URL
+   - `supportEmail`
 
-## Deploy to Vercel (Recommended)
+That is the only file you need to edit.
 
-### Option 1: Drag & Drop (Fastest)
-1. Clone or download the repo.
-2. Go to [vercel.com/drop](https://vercel.com/drop)
-3. Drop the folder.
-4. Live site in seconds.
+### 2. Add Images (Optional but Recommended)
 
-### Option 2: GitHub + Vercel (Best for ongoing)
-1. This repo is already on GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new)
-3. Import this repository.
-4. Framework Preset: **Other**
-5. Build Command: leave empty
-6. Output Directory: `.` (root)
-7. Deploy.
+1. Create a folder named `images` in the root of the project
+2. Add two files:
+   - `images/hero.jpg` (recommended size ~1200x800)
+   - `images/products.jpg` (or individual product images)
+3. Update the image paths in `config.js` if you use different filenames
 
-Every future push auto-deploys.
+If you skip this step, the page still works; images will simply be missing until you add them.
 
-## Local Preview
+### 3. Local Preview
 
-Just open `index.html` in any browser. No server needed.
+1. Download or clone the repository
+2. Open `index.html` directly in any modern browser (Chrome, Firefox, Safari, Edge)
+3. No server, no install, no build required
 
-## Production Notes
+### 4. Deploy to Vercel (Recommended)
 
-- Replace the placeholder Stripe link with a real one.
-- Add your own images (create images/ folder and add hero.jpg + products.jpg, or update paths in config.js).
-- For full autonomy later: connect backend agents via APIs (this frontend is ready to consume them).
-- All high-impact financial actions should route through your approval policy in future modules.
+#### Option A: Drag & Drop (Fastest)
+1. Download the repository as a ZIP from GitHub
+2. Unzip it
+3. Go to [vercel.com/drop](https://vercel.com/drop)
+4. Drag the entire folder onto the page
+5. Your site is live in seconds
 
-## Next Steps (Tomorrow's Module Suggestion)
+#### Option B: GitHub Integration (Best for Ongoing Updates)
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Import this repository (`CreigT/nexusai-commerce-day1`)
+3. Framework Preset: **Other**
+4. Build Command: leave **empty**
+5. Output Directory: `.` (root) or leave default
+6. Click **Deploy**
+
+Every future push to the `main` branch will automatically redeploy.
+
+### 5. Connect Stripe (For Real Payments)
+
+1. Create a Payment Link in your Stripe dashboard
+2. Copy the Payment Link URL
+3. Paste it into `config.js` as the `stripeLink` value
+4. Redeploy (or push the change if using GitHub + Vercel)
+
+### 6. Custom Domain (Optional)
+
+1. In Vercel project settings → Domains
+2. Add your domain
+3. Follow Vercel’s DNS instructions
+
+## Production Checklist
+
+- [ ] Updated `config.js` with real store name and products
+- [ ] Replaced Stripe placeholder link
+- [ ] Added images (or confirmed missing images are acceptable)
+- [ ] Tested locally by opening `index.html`
+- [ ] Deployed to Vercel
+- [ ] Verified checkout link works
+- [ ] (Optional) Added custom domain
+
+## File Structure
+
+```
+nexusai-commerce-day1/
+├── index.html          # Main landing page
+├── styles.css          # All styling
+├── script.js           # Cart, dynamic rendering, agents
+├── config.js           # ONLY file you edit
+├── README.md           # This file
+├── OPERATIONAL_CARD.md # Quick operational summary
+└── images/             # Optional: hero.jpg + products.jpg
+```
+
+## Next Steps (Tomorrow's Module)
 
 Backend Product Research & Creation Agents + simple API that this frontend can call.
 
